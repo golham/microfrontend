@@ -1,0 +1,28 @@
+{
+  "name": "microfrontend",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "shell",
+    "customer",
+    "remotes/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @mfe/contract && npm run build -w @mfe/auth-client && npm run build -w @mfe/theme && npm run build -w @mfe/i18n && npm run build -w @mfe/icons",
+    "build:shell": "npm run build -w @mfe/shell",
+    "build:customer": "npm run build -w @mfe/customer",
+    "build:all": "npm run build:packages && npm run build:customer && npm run build -w @mfe/financial && npm run build -w @mfe/treasury && npm run build -w @mfe/insurance-company-basic-info && npm run build -w @mfe/reinsurance-facultative && npm run build -w @mfe/cession && npm run build -w @mfe/contractual && npm run build:shell",
+    "dev": "npm run dev:all",
+    "dev:all": "concurrently -n shell,customer,insurance,financial,treasury,facultative,cession,contractual -c blue,green,cyan,yellow,magenta,red,white,gray \"npm run dev:shell\" \"npm run dev:customer\" \"npm run dev -w @mfe/insurance-company-basic-info\" \"npm run dev -w @mfe/financial\" \"npm run dev -w @mfe/treasury\" \"npm run dev -w @mfe/reinsurance-facultative\" \"npm run dev -w @mfe/cession\" \"npm run dev -w @mfe/contractual\"",
+    "dev:shell": "npm run dev -w @mfe/shell",
+    "dev:customer": "npm run dev -w @mfe/customer",
+    "dev-mfe": "npm run dev -w",
+    "registry:start": "npx verdaccio --config verdaccio/config.yaml"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

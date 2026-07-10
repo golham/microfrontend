@@ -1,0 +1,37 @@
+{
+  "name": "@mfe/theme",
+  "version": "1.0.0",
+  "description": "Shared theme tokens and providers for microfrontends",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./tailwind": "./tailwind.preset.js",
+    "./styles.css": "./src/styles.css"
+  },
+  "files": ["dist", "tailwind.preset.js", "src/styles.css"],
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts --external react",
+    "dev": "tsup src/index.tsx --format cjs,esm --dts --watch --external react"
+  },
+  "dependencies": {
+    "@mfe/contract": "1.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "react": "^19.1.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:4873"
+  }
+}

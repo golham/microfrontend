@@ -1,0 +1,1 @@
+const e={group:"reinsurance",appId:"facultative",label:{en:"Facultative",fa:"فاکولتیو"},icon:"pi pi-file",basePath:"/reinsurance/facultative",routes:[{path:"policies",label:{en:"Policies",fa:"بیمه‌نامه‌ها"},icon:"pi pi-file",permission:"reinsurance.facultative.read"}]};export{e as menuConfig};

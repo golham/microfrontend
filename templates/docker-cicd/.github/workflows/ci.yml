@@ -1,0 +1,73 @@
+name: MFE CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  REGISTRY: registry.company.com
+  IMAGE_NAME: app/${{ github.event.repository.name }}
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure private registry
+        run: echo "@mfe:registry=${{ secrets.NPM_REGISTRY }}" >> .npmrc
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm test --if-present
+
+  docker:
+    needs: build-test
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set environment
+        id: env
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            echo "target=prod" >> $GITHUB_OUTPUT
+          else
+            echo "target=test" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Login to registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USER }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            NPM_REGISTRY=${{ secrets.NPM_REGISTRY }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.env.outputs.target }}-latest
+
+  deploy:
+    needs: docker
+    runs-on: ubuntu-latest
+    environment: ${{ needs.docker.outputs.target || 'test' }}
+    steps:
+      - name: Deploy to Kubernetes
+        run: |
+          echo "Deploy ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          # kubectl set image deployment/${{ github.event.repository.name }} ...

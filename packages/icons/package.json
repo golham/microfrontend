@@ -1,0 +1,35 @@
+{
+  "name": "@mfe/icons",
+  "version": "1.0.0",
+  "description": "Shared Lucide icon component for microfrontends",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts --external react --external lucide-react",
+    "dev": "tsup src/index.tsx --format cjs,esm --dts --watch --external react --external lucide-react"
+  },
+  "dependencies": {
+    "lucide-react": "^0.525.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "react": "^19.1.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:4873"
+  }
+}

@@ -1,0 +1,110 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mfe-prod
+  namespace: app-prod
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - app.company.com
+        - customer.company.com
+        - reinsurance-facultative.company.com
+        - cession.company.com
+        - contractual.company.com
+        - accounting.company.com
+        - financial.company.com
+        - treasury.company.com
+        - insurance-company-basic-info.company.com
+      secretName: app-tls
+  rules:
+    - host: app.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: shell
+                port:
+                  number: 80
+    - host: customer.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: customer
+                port:
+                  number: 80
+    - host: reinsurance-facultative.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: reinsurance-facultative
+                port:
+                  number: 80
+    - host: cession.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cession
+                port:
+                  number: 80
+    - host: contractual.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: contractual
+                port:
+                  number: 80
+    - host: accounting.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: accounting
+                port:
+                  number: 80
+    - host: financial.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: financial
+                port:
+                  number: 80
+    - host: treasury.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: treasury
+                port:
+                  number: 80
+    - host: insurance-company-basic-info.company.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: insurance-company-basic-info
+                port:
+                  number: 80

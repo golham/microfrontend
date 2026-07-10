@@ -1,0 +1,47 @@
+{
+  "name": "@mfe/i18n",
+  "version": "1.0.0",
+  "description": "Shared i18n setup for microfrontends",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "import": "./dist/react.mjs",
+      "require": "./dist/react.js",
+      "types": "./dist/react.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts src/react.tsx --format cjs,esm --dts --external react --external react-i18next --external i18next",
+    "dev": "tsup src/index.ts src/react.tsx --format cjs,esm --dts --watch --external react --external react-i18next --external i18next"
+  },
+  "dependencies": {
+    "@mfe/contract": "1.0.0",
+    "i18next": "^25.2.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-i18next": "^15.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-i18next": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "react": "^19.1.0",
+    "react-i18next": "^15.5.2",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:4873"
+  }
+}

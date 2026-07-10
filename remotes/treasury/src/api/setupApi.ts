@@ -1,0 +1,24 @@
+import type { ShellBridge } from '@mfe/contract';
+import { createAuthFetch } from '@mfe/auth-client';
+
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
+
+let treasuryFetch: typeof fetch = fetch;
+
+export function setupTreasuryApi(shellBridge: ShellBridge) {
+  treasuryFetch = createAuthFetch(shellBridge.getAuth());
+
+  const baseFetch = treasuryFetch;
+  treasuryFetch = async (input, init) => {
+    const headers = new Headers(init?.headers);
+    headers.set('X-Correlation-Id', crypto.randomUUID());
+    headers.set('X-App-Id', 'treasury');
+    return baseFetch(input, { ...init, headers });
+  };
+}
+
+export async function treasuryApi<T>(path: string): Promise<T> {
+  const res = await treasuryFetch(`${API_URL}${path}`);
+  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  return res.json() as Promise<T>;
+}

@@ -1,0 +1,1 @@
+var e="SHELL_BRIDGE",_={accessToken:"erp_access_token",refreshToken:"erp_refresh_token",expiresAt:"erp_expires_at",idToken:"erp_id_token",tokenType:"erp_token_type"},r="erp_theme",E="erp_locale";export{_ as AUTH_STORAGE_KEYS,E as LOCALE_STORAGE_KEY,e as SHELL_BRIDGE_TOKEN,r as THEME_STORAGE_KEY};

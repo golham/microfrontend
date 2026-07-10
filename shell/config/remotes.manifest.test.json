@@ -1,0 +1,9 @@
+{
+  "customer": "https://customer.dev.company.com/remoteEntry.js",
+  "facultative": "https://reinsurance-facultative.dev.company.com/remoteEntry.js",
+  "cession": "https://cession.dev.company.com/remoteEntry.js",
+  "contractual": "https://contractual.dev.company.com/remoteEntry.js",
+  "insuranceCompanyBasicInfo": "https://insurance-company-basic-info.dev.company.com/remoteEntry.js",
+  "financial": "https://financial.dev.company.com/remoteEntry.js",
+  "treasury": "https://treasury.dev.company.com/remoteEntry.js"
+}
